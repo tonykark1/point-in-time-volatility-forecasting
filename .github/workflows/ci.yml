@@ -1,4 +1,4 @@
-name: R research contracts
+name: Macro-volatility research contracts
 
 on:
   push:
@@ -17,12 +17,14 @@ jobs:
       - name: Install Linux system libraries
         run: sudo apt-get update && sudo apt-get install -y libglpk-dev
       - uses: r-lib/actions/setup-renv@v2
-      - name: Run unit and leakage tests
+      - name: Parse the macro-only targets graph
+        run: Rscript -e "targets::tar_manifest()"
+      - name: Run timing, leakage, and result-contract tests
         run: Rscript -e "testthat::test_dir('tests/testthat', reporter='summary', stop_on_failure=TRUE)"
-      - name: Run offline five-minute demo
+      - name: Run the offline five-minute demo
         run: Rscript scripts/run_demo.R
-      - name: Upload demo report
+      - name: Upload the macro demo
         uses: actions/upload-artifact@v4
         with:
-          name: financial-research-demo
+          name: macro-volatility-demo
           path: demo/output/
