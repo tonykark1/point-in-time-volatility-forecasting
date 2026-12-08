@@ -102,7 +102,7 @@ write_plot_gallery_html <- function(manifest, report_path) {
   }, character(1))
   html <- paste0(
     "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
-    "<title>Financial Research — 30-Plot Gallery</title><style>",
+    "<title>Financial Research - 30-Plot Gallery</title><style>",
     ":root{--navy:#17365d;--blue:#2e75b6;--ink:#17202a;--muted:#5b6775;--line:#dce3ea;--paper:#f5f7fa}",
     "*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,system-ui,sans-serif;color:var(--ink);background:var(--paper)}",
     "header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:48px max(24px,calc((100vw - 1420px)/2)) 42px}",
