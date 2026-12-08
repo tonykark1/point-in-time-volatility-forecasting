@@ -10,7 +10,7 @@ execute:
 
 ## Executive summary
 
-All evaluation is chronological. Targets are forward changes and training rows are admitted only after their target quarter precedes the forecast quarter. Every fitted model has negative out-of-sample R-squared versus the zero-change persistence benchmark; the system is therefore presented as monitoring and sensitivity analysis, not predictive success.
+All evaluation is chronological. Targets are forward changes and training rows are admitted only after their target quarter precedes the forecast quarter. Every fitted model has negative out-of-sample R-squared versus the zero-change persistence benchmark. The system is therefore presented as monitoring and sensitivity analysis, not predictive success.
 
 ## Out-of-sample model metrics
 

@@ -4,20 +4,20 @@
 
 - Raw sources remain immutable and large reads are database-backed.
 - Point-in-time, filing-vintage, rolling-window, and chronological-split tests pass.
-- Bank and macro model results are genuinely out of sample; weak results are retained.
+- Bank and macro model results are genuinely out of sample. Weak results are retained.
 - SEC accounting anomalies and malformed dates are explicit flags.
 - Reports are rendered from executed outputs and metrics are machine-generated.
 
 ## Remaining weaknesses
 
 1. Bank credit, market, and country-macro risk dimensions remain incomplete because the supplied upstream marts are empty or lack verified bank-security links.
-2. Bank availability dates use a conservative 120-day estimate; exact EBA publication calendars should replace it.
+2. Bank availability dates use a conservative 120-day estimate. Exact EBA publication calendars should replace it.
 3. Bank modelling has only 16 periods, which limits crisis/regime stratification and makes complex models fragile.
 4. Macro realized variance uses daily returns rather than intraday data.
 5. True vintages exist for only a controlled subset of macro series.
-6. Comparable quarterly SEC KPIs use direct Q1-Q3 10-Q facts; fiscal Q4 is not derived from annual-minus-Q1-Q3 because that requires additional cross-concept validation.
+6. Comparable quarterly SEC KPIs use direct Q1-Q3 10-Q facts. Fiscal Q4 is not derived from annual-minus-Q1-Q3 because that requires additional cross-concept validation.
 7. Fundamentals peers are size-only pending sector, industry, and country metadata.
-8. The full pipeline requires the supplied local lake; only the deterministic demo is portable in CI.
+8. The full pipeline requires the supplied local lake. Only the deterministic demo is portable in CI.
 
 ## Trust decision
 
