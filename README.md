@@ -39,7 +39,7 @@ Inputs include:
 - market VIX;
 - release-dated federal funds, Treasury-yield, credit-spread, unemployment, CPI, industrial-production, and real-GDP series.
 
-Market history is retrieval-time data. The macro-release panel retains observation and recorded availability dates, and as-of joins exclude records dated after each forecast origin. Same-day HAR and market-VIX inputs use an after-close convention. The full source lake is private and is not committed; compact result snapshots and a deterministic fixture are public.
+Market history is retrieval-time data. The macro-release panel retains observation and recorded availability dates, and as-of joins exclude records dated after each forecast origin. Same-day HAR and market-VIX inputs use an after-close convention: a forecast made on day t uses VIX and realized variance through the close of day t. This timing matters; lagging VIX by one more day significantly worsens 1-day QLIKE (-6.39 vs -6.54, DM p = 0.001). The full source lake is private and is not committed; compact result snapshots and a deterministic fixture are public.
 
 ## Models
 
@@ -98,9 +98,9 @@ The full run reads Parquet/DuckDB inputs from the local source lake without modi
 - The evidence covers one index and forecast dates from 3 July 2008 through 7 August 2026; other indices and periods are untested.
 - HAR + VIX uses retrieval-time market VIX; availability-date controls apply to the macro-release panel.
 - Hyperparameter searches are deliberately narrow and optimise log-MSE rather than QLIKE.
-- Models are fitted to log variance and exponentiated for level metrics without a separate smearing correction.
+- Models are fitted to log variance and exponentiated for level metrics without a separate smearing correction. Mean QLIKE is sensitive to this: a point-in-time smearing correction moves Elastic Net's 1-day QLIKE from -6.60 to -8.31, larger than the gap between most models, and a single extreme under-forecast can add about 2.5 to a model's average. The leaders by horizon are unchanged under these checks, but the full rankings below them are not robust.
 - Tree models use a less frequent retraining schedule than the other models.
-- Nominal DM p-values are not adjusted for the full family of 24 comparisons; the 22-day HAR + VIX comparison is borderline at `p = 0.0497`.
+- Nominal DM p-values are not adjusted for the full family of 24 comparisons. The 22-day HAR + VIX comparison is borderline at nominal `p = 0.0497` and is **not significant** after Holm adjustment (`p = 0.31`).
 - No trading positions, turnover, transaction costs, or strategy returns are modelled. These results do **not** establish trading profitability.
 
 ## Repository map
