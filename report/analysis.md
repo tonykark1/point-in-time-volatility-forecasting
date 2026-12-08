@@ -14,18 +14,18 @@ Among the 7 primary specifications, lowest sample-average QLIKE by horizon: 1 da
 
 The input panel contains S&P 500 close-to-close daily returns and daily VIX observations from the retained research snapshot. The target is the sum of subsequent squared daily returns over 1, 5, 10, or 22 trading days. It is a **daily close-to-close variance proxy**, not an intraday realized-volatility measure.
 
-Release-dated macro candidates include the federal funds rate, 2- and 10-year Treasury yields, the high-yield spread, unemployment, CPI, industrial production, and real GDP. A coverage audit also retains VIXCLS and T10Y2Y, but the model uses market VIX and reconstructs the curve slope from DGS10 minus DGS2. Forecast dates run from 2008-07-03 through 2026-08-07. The analysis imposes an after-close convention for same-day HAR and market-VIX inputs; the source records do not contain intraday availability timestamps, and each target uses only subsequent returns.
+Release-dated macro candidates include the federal funds rate, 2- and 10-year Treasury yields, the high-yield spread, unemployment, CPI, industrial production, and real GDP. A coverage audit also retains VIXCLS and T10Y2Y, but the model uses market VIX and reconstructs the curve slope from DGS10 minus DGS2. Forecast dates run from 2008-07-03 through 2026-08-07. The analysis imposes an after-close convention for same-day HAR and market-VIX inputs. The source records do not contain intraday availability timestamps, and each target uses only subsequent returns.
 
 ## Point-in-time design
 
 - Each macro observation carries both an observation date and an availability date.
 - As-of joins reject releases that were not yet visible on the forecast date.
 - A forward target becomes eligible for training only after its full horizon has elapsed.
-- Forecasting begins after a 756-row history; horizon-specific target gating leaves slightly fewer eligible training observations.
-- Imputation and scaling use the outer training window; the held-out test observations never enter preprocessing or fitting.
-- Linear and regularised models retrain every 22 trading days; tree models retrain every 66 days.
+- Forecasting begins after a 756-row history. Horizon-specific target gating leaves slightly fewer eligible training observations.
+- Imputation and scaling use the outer training window. The held-out test observations never enter preprocessing or fitting.
+- Linear and regularised models retrain every 22 trading days. Tree models retrain every 66 days.
 - Overlapping-horizon Diebold-Mariano comparisons use Newey-West/HAC covariance with horizon-dependent lags.
-- Fitting errors are retained as missing row-level predictions; this execution recorded 0 failed forecast rows. Underperforming specifications remain in the committed metrics.
+- Fitting errors are retained as missing row-level predictions. This execution recorded 0 failed forecast rows. Underperforming specifications remain in the committed metrics.
 
 Hyperparameter selection purges training labels unavailable before the first validation origin. Inner imputation and scaling use only the purged training subset. Selected models are then refitted with preprocessing estimated from the full eligible outer training window.
 
@@ -41,7 +41,7 @@ Hyperparameter selection purges training labels unavailable before the first val
 
 Hyperparameters are selected on a chronological validation tail using log-variance mean squared error. QLIKE is the primary final ranking metric, so the tree-model result should be read as a comparison of the implemented protocols rather than an exhaustive optimisation of QLIKE.
 
-**Method revision (September 2026):** tuning now purges unavailable labels and nests preprocessing. Macro joins preserve the newest visible observation when older periods are revised. XGBoost uses an explicit training-mean intercept, histogram trees and a fixed seed; runtime versions are recorded. Regime coverage and unverified source provenance are reported explicitly.
+**Method revision (September 2026):** tuning now purges unavailable labels and nests preprocessing. Macro joins preserve the newest visible observation when older periods are revised. XGBoost uses an explicit training-mean intercept, histogram trees and a fixed seed. Runtime versions are recorded. Regime coverage and unverified source provenance are reported explicitly.
 
 ## Evaluation scale
 
@@ -58,7 +58,7 @@ The saved predictions contain **127,218 model forecasts** across **28 model-hori
 |10 days |HAR_VIX            |             4543| -5.916593| 0.0030070|
 |22 days |HAR_VIX            |             4531| -4.946431| 0.0065556|
 
-Lower QLIKE is better. The implementation averages `log(f) + y/f`, where `f` is forecast variance and `y` is the variance proxy. It omits an actual-only normalisation, which does not affect paired rankings; compare models within a horizon rather than raw QLIKE levels across horizons.
+Lower QLIKE is better. The implementation averages `log(f) + y/f`, where `f` is forecast variance and `y` is the variance proxy. It omits an actual-only normalisation, which does not affect paired rankings. Compare models within a horizon rather than raw QLIKE levels across horizons.
 
 ![QLIKE across models and horizons](../figures/macro_gallery/01-macro-qlike-by-horizon.png)
 The table reports sample-average winners. Establishing superiority over the runner-up requires a direct paired comparison.
@@ -83,7 +83,7 @@ The reported rankings apply to the implemented feature sets, tuning objective an
 
 ## Regime coverage
 
-Counts below cover the full input panel, including the initial calibration window. Unavailable regimes are explicitly listed and excluded from conditional loss estimates; they are not treated as inactive.
+Counts below cover the full input panel, including the initial calibration window. Unavailable regimes are explicitly listed and excluded from conditional loss estimates. They are not treated as inactive.
 
 
 
@@ -113,20 +113,20 @@ Counts below cover the full input panel, including the initial calibration windo
 |INDPRO       |                   253|                        45|not_independently_verified |
 |GDPC1        |                    86|                       119|not_independently_verified |
 
-Source vintage flags and declared availability dates are enforced as input policy. Historical release values have not been independently verified; legitimately available revisions are allowed.
+Source vintage flags and declared availability dates are enforced as input policy. Historical release values have not been independently verified. Legitimately available revisions are allowed.
 
 ![Vintage coverage](../figures/macro_gallery/10-macro-vintage-coverage.png)
 
 ## Limitations
 
 - The target is based on daily close-to-close returns, not intraday realized volatility.
-- The evidence covers one equity index and forecast dates from 2008-07-03 through 2026-08-07; other indices and periods are untested.
-- Market history is retrieval-time data; availability-date controls apply to the macro-release panel.
+- The evidence covers one equity index and forecast dates from 2008-07-03 through 2026-08-07. Other indices and periods are untested.
+- Market history is retrieval-time data. Availability-date controls apply to the macro-release panel.
 - The tuning grids are deliberately small, selection uses log-MSE rather than QLIKE, and tree models retrain less often.
 - Models are fitted to log variance and exponentiated for level metrics without a separate smearing correction.
 - Nominal DM p-values are not adjusted for multiple comparisons.
 - The analysis evaluates forecast loss, not positions, turnover, transaction costs, or trading profitability.
-- A raw-source reconstruction requires the unavailable source lake. The included retained snapshots support a complete model replay; the demo checks mechanics on a separate illustrative fixture.
+- A raw-source reconstruction requires the unavailable source lake. The included retained snapshots support a complete model replay. The demo checks mechanics on a separate illustrative fixture.
 
 ## Reproduction
 

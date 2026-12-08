@@ -10,7 +10,7 @@ execute:
 
 ## Executive summary
 
-SEC filing vintages are retained by CIK, accession, period end, and availability date. Direct-quarter and annual flow facts are calculated separately from their reported durations; YTD and ambiguous contexts are excluded from comparable KPIs. Historical KPI comparisons use the first filed vintage for each fiscal period; later restatements remain preserved in the normalized fact mart. Ratios use guarded denominators and no source vintage is overwritten.
+SEC filing vintages are retained by CIK, accession, period end, and availability date. Direct-quarter and annual flow facts are calculated separately from their reported durations. YTD and ambiguous contexts are excluded from comparable KPIs. Historical KPI comparisons use the first filed vintage for each fiscal period. Later restatements remain preserved in the normalized fact mart. Ratios use guarded denominators and no source vintage is overwritten.
 
 ## Accounting and vintage checks
 

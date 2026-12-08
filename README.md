@@ -14,7 +14,7 @@ The corrected experiment has a split result: **Elastic Net had the lowest sample
 | 5 days | Elastic Net | 4,548 | -6.681293 | 0.001783 |
 | 10 days | HAR + VIX | 4,543 | -5.916593 | 0.003007 |
 | 22 days | HAR + VIX | 4,531 | -4.946431 | 0.006556 |
-At 10 days, HAR plus VIX and Elastic Net are nearly tied on average QLIKE; no direct pairwise significance claim is made between them. In matched-feature ablations, adding the macro releases to Elastic Net helps significantly only at 1 day (Holm-adjusted p < 0.001 across eight tests; [`results/feature_ablation.csv`](results/feature_ablation.csv)).
+At 10 days, HAR plus VIX and Elastic Net are nearly tied on average QLIKE. No direct pairwise significance claim is made between them. In matched-feature ablations, adding the macro releases to Elastic Net helps significantly only at 1 day (Holm-adjusted p < 0.001 across eight tests; [`results/feature_ablation.csv`](results/feature_ablation.csv)).
 
 
 The experiment generated **127,218 model forecasts**:
@@ -39,7 +39,7 @@ Inputs include:
 - market VIX;
 - release-dated federal funds, Treasury-yield, credit-spread, unemployment, CPI, industrial-production, and real-GDP series.
 
-Market history is retrieval-time data. The macro-release panel retains observation and recorded availability dates, and as-of joins exclude records dated after each forecast origin. Same-day HAR and market-VIX inputs use an after-close convention: a forecast made on day t uses VIX and realized variance through the close of day t. This timing matters; lagging VIX by one more day significantly worsens 1-day QLIKE (-6.39 vs -6.54, DM p = 0.001). The full source lake is private and is not committed; compact result snapshots and a deterministic fixture are public.
+Market history is retrieval-time data. The macro-release panel retains observation and recorded availability dates, and as-of joins exclude records dated after each forecast origin. Same-day HAR and market-VIX inputs use an after-close convention: a forecast made on day t uses VIX and realized variance through the close of day t. This timing matters. Lagging VIX by one more day significantly worsens 1-day QLIKE (-6.39 vs -6.54, DM p = 0.001). The full source lake is private and is not committed. Compact result snapshots and a deterministic fixture are public.
 
 ## Models
 
@@ -53,18 +53,18 @@ Seven specifications are evaluated at each horizon:
 6. Random Forest
 7. XGBoost
 
-Ridge, Elastic Net, Random Forest, and XGBoost use small predefined searches on a chronological validation tail. Selection uses log-variance mean squared error; final ranking uses QLIKE. Linear and regularised models retrain every 22 trading days, while the tree models retrain every 66 days. The negative complexity result therefore applies to these implemented protocols - it is not a universal claim about machine learning.
+Ridge, Elastic Net, Random Forest, and XGBoost use small predefined searches on a chronological validation tail. Selection uses log-variance mean squared error. Final ranking uses QLIKE. Linear and regularised models retrain every 22 trading days, while the tree models retrain every 66 days. The negative complexity result therefore applies to these implemented protocols - it is not a universal claim about machine learning.
 
-**Method revisions (September 2026):** an audit corrected the mapping between `glmnet` validation-loss columns and candidate penalties. A second fix purges training labels that are not yet available at the validation origin, and nests imputation and scaling inside the tuning split. Every committed result was then regenerated from the raw source lake. Headline rankings are unchanged; see [`report/method-fixes.md`](report/method-fixes.md).
+**Method revisions (September 2026):** an audit corrected the mapping between `glmnet` validation-loss columns and candidate penalties. A second fix purges training labels that are not yet available at the validation origin, and nests imputation and scaling inside the tuning split. Every committed result was then regenerated from the raw source lake. Headline rankings are unchanged. See [`report/method-fixes.md`](report/method-fixes.md).
 
 ## Evaluation protocol
 
-- Forecasting begins after a 756-row history; target-availability gating leaves slightly fewer eligible training observations at longer horizons.
-- Release-dated macro features enter only when recorded as available; same-day HAR and market-VIX inputs follow the after-close convention.
+- Forecasting begins after a 756-row history. Target-availability gating leaves slightly fewer eligible training observations at longer horizons.
+- Release-dated macro features enter only when recorded as available. Same-day HAR and market-VIX inputs follow the after-close convention.
 - A forward target enters training only after its complete horizon has elapsed.
 - Test observations never enter imputation, scaling, tuning, or fitting.
 - Overlapping-horizon Diebold–Mariano comparisons use Newey-West/HAC inference.
-- Fitting errors are retained as missing row-level predictions; this execution's failure count is published in the headline metadata. Underperforming specifications remain visible in the metrics.
+- Fitting errors are retained as missing row-level predictions. This execution's failure count is published in the headline metadata. Underperforming specifications remain visible in the metrics.
 
 Hyperparameter tuning uses only labels available before the first validation origin, with imputation and scaling fitted on that purged inner training subset. Selected models are then refitted on the full eligible outer training window.
 
@@ -94,9 +94,9 @@ The full run reads Parquet/DuckDB inputs from the local source lake without modi
 
 ## Limitations
 
-- Close-to-close squared returns are a noisy volatility proxy; they are not an intraday realized measure.
-- The evidence covers one index and forecast dates from 3 July 2008 through 7 August 2026; other indices and periods are untested.
-- HAR + VIX uses retrieval-time market VIX; availability-date controls apply to the macro-release panel.
+- Close-to-close squared returns are a noisy volatility proxy. They are not an intraday realized measure.
+- The evidence covers one index and forecast dates from 3 July 2008 through 7 August 2026. Other indices and periods are untested.
+- HAR + VIX uses retrieval-time market VIX. Availability-date controls apply to the macro-release panel.
 - Hyperparameter searches are deliberately narrow and optimise log-MSE rather than QLIKE.
 - Models are fitted to log variance and exponentiated for level metrics without a separate smearing correction. Mean QLIKE is sensitive to this: a point-in-time smearing correction moves Elastic Net's 1-day QLIKE from -6.60 to -8.31, larger than the gap between most models, and a single extreme under-forecast can add about 2.5 to a model's average. The leaders by horizon are unchanged under these checks, but the full rankings below them are not robust.
 - Tree models use a less frequent retraining schedule than the other models.
@@ -120,4 +120,4 @@ The previous bank-risk and SEC-fundamentals case studies were preserved under [`
 
 ## Licence and data
 
-Code is released under the [MIT licence](LICENSE). Market and macro source data (S&P 500 closes, VIX and the release-dated macro series) are not redistributed; only derived result tables, figures and a synthetic fixture are committed.
+Code is released under the [MIT licence](LICENSE). Market and macro source data (S&P 500 closes, VIX and the release-dated macro series) are not redistributed. Only derived result tables, figures and a synthetic fixture are committed.

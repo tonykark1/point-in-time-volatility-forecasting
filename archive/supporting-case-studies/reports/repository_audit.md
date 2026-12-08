@@ -52,7 +52,7 @@ Empty or effectively empty outputs were found for `bank_macro_panel`, `bank_mark
 - EBA transparency exercises for 2021-2024 and stress tests for 2023 and 2025, plus 76 risk-dashboard workbooks spanning 2014-2026.
 - SEC official `companyfacts.zip` (1.401 GB) and `submissions.zip` (1.557 GB), with partitioned silver facts.
 - GLEIF LEI Golden Copy, relationship records, and ISIN-LEI mapping.
-- FRED/ALFRED, ECB, and Eurostat macro observations; only some series have true revision histories.
+- FRED/ALFRED, ECB, and Eurostat macro observations. Only some series have true revision histories.
 - Yahoo market data fallback, Fama-French factor archives, and current iShares holdings snapshots.
 - Current bounded ESMA FIRDS/FITRS files, not a full historical regulatory mirror.
 
@@ -65,11 +65,11 @@ Empty or effectively empty outputs were found for `bank_macro_panel`, `bank_mark
 - SEC concepts, units, taxonomy extensions, amendments, and restatements require vintage-preserving selection.
 - Market history relies on an unofficial Yahoo fallback and can contain survivorship, delisting, ticker-change, and corporate-action limitations.
 - Current-revised ECB/Eurostat observations cannot be backdated as historical information sets.
-- Several upstream paths exist with zero rows; existence of a Parquet file is not evidence of usable coverage.
+- Several upstream paths exist with zero rows. Existence of a Parquet file is not evidence of usable coverage.
 
 ## Duplicate and stale datasets
 
-- `catalog/entity_master.parquet` and `data/gold/regulatory/entity_master.parquet` have identical byte size and appear duplicated; checksums will be recorded by the executable inventory.
+- `catalog/entity_master.parquet` and `data/gold/regulatory/entity_master.parquet` have identical byte size and appear duplicated. Checksums will be recorded by the executable inventory.
 - Transparency 2024 bronze files appear under both canonical and `tr_*` names, suggesting duplicated representations that need checksum/schema comparison.
 - Raw downloads are timestamped 2026-08-10 and are internally consistent with the upstream README. They are not stale for the supplied snapshot, but should not be described as live data after that date.
 - The current ESMA subset and current ETF holdings are snapshots, not historical panels.

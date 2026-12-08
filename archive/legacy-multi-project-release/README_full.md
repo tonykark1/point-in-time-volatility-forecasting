@@ -40,7 +40,7 @@ flowchart LR
 
 Core safeguards:
 
-- Macro history in the primary experiment is limited to a controlled true-vintage set; revised history is not admitted.
+- Macro history in the primary experiment is limited to a controlled true-vintage set. Revised history is not admitted.
 - Forward targets become trainable only after the complete forecast horizon has elapsed.
 - Imputation, scaling, tuning and fitting occur inside each training window.
 - Overlapping-horizon Diebold–Mariano comparisons use HAC inference.
@@ -62,7 +62,7 @@ The supplied lake exposes **124,727,683 upstream XBRL facts** and 3,212,976 fili
 - YTD and ambiguous durations are excluded from comparable KPIs.
 - KPI history uses the first filed vintage for each fiscal period.
 - Amendments and restatements remain preserved in the normalized fact mart.
-- “Net debt / EBITDA” was removed because EBITDA is unavailable; the implemented proxy is accurately named `net_debt_to_operating_income_proxy`.
+- “Net debt / EBITDA” was removed because EBITDA is unavailable. The implemented proxy is accurately named `net_debt_to_operating_income_proxy`.
 - Asset-size cohorts are labeled size cohorts, not industry peers.
 
 ![Duration-aware fundamentals report](../supporting-case-studies/docs/fundamentals-quality.png)
@@ -94,7 +94,7 @@ The script runs a separate seven-target pipeline, writes `demo/output/portfolio_
 & 'C:\Program Files\R\R-4.6.1\bin\Rscript.exe' -e "testthat::test_dir('tests/testthat')"
 ```
 
-Set `FINANCIAL_RESEARCH_UPSTREAM_ROOT` to the source-lake directory, or edit `upstream_root` in `config.yml`. The full pipeline is designed for the local source lake; generated gold data, databases and rendered reports are excluded from version control. The deterministic demo fixtures are included for CI and review.
+Set `FINANCIAL_RESEARCH_UPSTREAM_ROOT` to the source-lake directory, or edit `upstream_root` in `config.yml`. The full pipeline is designed for the local source lake. Generated gold data, databases and rendered reports are excluded from version control. The deterministic demo fixtures are included for CI and review.
 
 ## Engineering evidence
 
