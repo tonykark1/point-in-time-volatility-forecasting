@@ -1,16 +1,16 @@
 # Point-in-Time Volatility Research Platform
 
-> **Historical snapshot — superseded.** This README preserves the pre-September-2026 release, including the original glmnet tuning error and its old rankings. Use the [current macro-only README](../../README.md) for corrected results.
+> **Historical snapshot - superseded.** This README preserves the pre-September-2026 release, including the original glmnet tuning error and its old rankings. Use the [current macro-only README](../../README.md) for corrected results.
 
 An R research portfolio centered on one question: **does information genuinely available at forecast time improve equity-index volatility forecasts beyond a parsimonious HAR baseline?**
 
-The repository also contains two supporting case studies—a European bank capital/profitability monitor and a duration-aware SEC fundamentals pipeline—to demonstrate that the same information-timing and data-contract principles carry across financial domains.
+The repository also contains two supporting case studies - a European bank capital/profitability monitor and a duration-aware SEC fundamentals pipeline - to demonstrate that the same information-timing and data-contract principles carry across financial domains.
 
 ## Result first
 
-**[View the curated eight-plot case study](https://financial-risk-research.tonykark123.chatgpt.site)** — the recruiter-facing narrative, with the complete 30-plot analysis available in its appendix.
+**[View the curated eight-plot case study](https://financial-risk-research.tonykark123.chatgpt.site)** - the recruiter-facing narrative, with the complete 30-plot analysis available in its appendix.
 
-**[Open the historical 30-plot research gallery](../supporting-case-studies/reports/plot_gallery.html)** — ten macro-forecasting, ten bank-risk, and ten company-fundamentals views, with an auditable [plot manifest](../supporting-case-studies/reports/plot_gallery_manifest.csv). Its macro panels are retained as superseded pre-correction artifacts.
+**[Open the historical 30-plot research gallery](../supporting-case-studies/reports/plot_gallery.html)** - ten macro-forecasting, ten bank-risk, and ten company-fundamentals views, with an auditable [plot manifest](../supporting-case-studies/reports/plot_gallery_manifest.csv). Its macro panels are retained as superseded pre-correction artifacts.
 
 The archived pre-correction experiment produced **127,218 chronological out-of-sample forecasts** across 28 model–horizon combinations and reported HAR-VIX as the lowest-QLIKE model at every horizon. That ranking is superseded: the corrected release finds Elastic Net first at 1 and 5 days, and HAR-VIX first at 10 and 22 days.
 
@@ -52,7 +52,7 @@ Core safeguards:
 
 The bank panel covers **144 banks, 28 countries and 1,893 bank-quarter observations**. It scores only supported capital and profitability dimensions. Credit, bank-equity market and country-macro dimensions are explicitly unavailable.
 
-All fitted CET1-deterioration models have negative out-of-sample R-squared relative to a zero-change persistence benchmark. Accordingly, this component is presented as a **monitoring and descriptive sensitivity system—not a forecasting success or comprehensive bank-risk model**.
+All fitted CET1-deterioration models have negative out-of-sample R-squared relative to a zero-change persistence benchmark. Accordingly, this component is presented as a **monitoring and descriptive sensitivity system - not a forecasting success or comprehensive bank-risk model**.
 
 ### Duration-aware SEC fundamentals pipeline
 
@@ -67,7 +67,7 @@ The supplied lake exposes **124,727,683 upstream XBRL facts** and 3,212,976 fili
 
 ![Duration-aware fundamentals report](../supporting-case-studies/docs/fundamentals-quality.png)
 
-## What the project does—and does not—claim
+## What the project does - and does not - claim
 
 | Component | Defensible claim | Explicit boundary |
 |:---|:---|:---|
@@ -107,11 +107,11 @@ Set `FINANCIAL_RESEARCH_UPSTREAM_ROOT` to the source-lake directory, or edit `up
 
 ## Key outputs
 
-- `reports/macro_vol/macro_volatility_forecasting.html` — flagship research report
-- `reports/bank_risk/bank_risk_monitor.html` — bounded bank monitor
-- `reports/fundamentals/company_kpi_dashboard.html` — duration-aware KPI dashboard
-- `reports/cv_metrics.md` — machine-generated scale metrics
-- `reports/final_audit.md` — limitations and trust decision
-- `reports/interview_notes.md` — research-defense notes
+- `reports/macro_vol/macro_volatility_forecasting.html` - flagship research report
+- `reports/bank_risk/bank_risk_monitor.html` - bounded bank monitor
+- `reports/fundamentals/company_kpi_dashboard.html` - duration-aware KPI dashboard
+- `reports/cv_metrics.md` - machine-generated scale metrics
+- `reports/final_audit.md` - limitations and trust decision
+- `reports/interview_notes.md` - research-defense notes
 
 See `reports/repository_audit.md` for source inventory and provenance details.
