@@ -14,7 +14,7 @@ The corrected experiment has a split result: **Elastic Net had the lowest sample
 | 5 days | Elastic Net | 4,548 | -6.681293 | 0.001783 |
 | 10 days | HAR + VIX | 4,543 | -5.916593 | 0.003007 |
 | 22 days | HAR + VIX | 4,531 | -4.946431 | 0.006556 |
-At 10 days, HAR plus VIX and Elastic Net are nearly tied on average QLIKE. No direct pairwise significance claim is made between them. In matched-feature ablations, adding the macro releases to Elastic Net helps significantly only at 1 day (Holm-adjusted p < 0.001 across eight tests; [`results/feature_ablation.csv`](results/feature_ablation.csv)).
+At 10 days, HAR plus VIX and Elastic Net are nearly tied on average QLIKE. No direct pairwise significance claim is made between them. In matched-feature ablations, adding the macro releases to Elastic Net helps significantly only at 1 day (Holm-adjusted p < 0.001 across eight tests, see [`results/feature_ablation.csv`](results/feature_ablation.csv)).
 
 
 The experiment generated **127,218 model forecasts**:
@@ -35,8 +35,8 @@ The target is future variance over 1, 5, 10, or 22 trading days, constructed fro
 
 Inputs include:
 
-- HAR daily, weekly, and monthly volatility components;
-- market VIX;
+- HAR daily, weekly, and monthly volatility components
+- market VIX
 - release-dated federal funds, Treasury-yield, credit-spread, unemployment, CPI, industrial-production, and real-GDP series.
 
 Market history is retrieval-time data. The macro-release panel retains observation and recorded availability dates, and as-of joins exclude records dated after each forecast origin. Same-day HAR and market-VIX inputs use an after-close convention: a forecast made on day t uses VIX and realized variance through the close of day t. This timing matters. Lagging VIX by one more day significantly worsens 1-day QLIKE (-6.39 vs -6.54, DM p = 0.001). The full source lake is private and is not committed. Compact result snapshots and a deterministic fixture are public.
