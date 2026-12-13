@@ -41,7 +41,7 @@ Inputs include:
 - market VIX
 - release-dated federal funds, Treasury-yield, credit-spread, unemployment, CPI, industrial-production, and real-GDP series.
 
-Market history is retrieval-time data. The macro-release panel retains observation and recorded availability dates, and as-of joins exclude records dated after each forecast origin. Same-day HAR and market-VIX inputs use an after-close convention: a forecast made on day t uses VIX and realized variance through the close of day t. This timing matters. Lagging VIX by one more day significantly worsens 1-day QLIKE (-6.39 vs -6.54, DM p = 0.001). The full source lake is private and is not committed. Compact result snapshots and a small demo fixture are public.
+Market history is retrieval-time data. The macro-release panel retains observation and recorded availability dates, and as-of joins exclude records dated after each forecast origin. Same-day HAR and market-VIX inputs use an after-close convention: a forecast made on day t uses VIX and realized variance through the close of day t. The full source lake is private and is not committed. Compact result snapshots and a small demo fixture are public.
 
 ## Models
 
