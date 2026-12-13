@@ -97,7 +97,6 @@ The R implementation will not call Python modules during normal operation.
 - Executed bank risk scores, targets, time-based models, stress scenarios, and reports.
 - Executed macro HAR/ML walk-forward forecasts, QLIKE/DM tests, regime analysis, and reports.
 - Executed accounting QA, anomaly flags, peer analytics, SQL examples, and fundamentals reports.
-- `reports/cv_metrics.md` and `reports/interview_notes.md` populated only from executed outputs.
 
 ## Audit decision
 

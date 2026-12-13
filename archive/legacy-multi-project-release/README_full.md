@@ -8,8 +8,6 @@ The repository also contains two supporting case studies - a European bank capit
 
 ## Result first
 
-**[View the curated eight-plot case study](https://financial-risk-research.tonykark123.chatgpt.site)** - the recruiter-facing narrative, with the complete 30-plot analysis available in its appendix.
-
 **[Open the historical 30-plot research gallery](../supporting-case-studies/reports/plot_gallery.html)** - ten macro-forecasting, ten bank-risk, and ten company-fundamentals views, with an auditable [plot manifest](../supporting-case-studies/reports/plot_gallery_manifest.csv). Its macro panels are retained as superseded pre-correction artifacts.
 
 The archived pre-correction experiment produced **127,218 chronological out-of-sample forecasts** across 28 model–horizon combinations and reported HAR-VIX as the lowest-QLIKE model at every horizon. That ranking is superseded: the corrected release finds Elastic Net first at 1 and 5 days, and HAR-VIX first at 10 and 22 days.
@@ -103,15 +101,13 @@ Set `FINANCIAL_RESEARCH_UPSTREAM_ROOT` to the source-lake directory, or edit `up
 - Unit tests for PIT joins, deliberate leakage failures, chronological splits, filing vintages, duration classification, financial identities and schema contracts.
 - GitHub Actions runs the tests and offline demo without the private source lake.
 - Structured pipeline, quality, model-run and failure logs.
-- Machine-generated CV metrics, skeptical final audit and interview defense notes.
+- Skeptical final audit.
 
 ## Key outputs
 
 - `reports/macro_vol/macro_volatility_forecasting.html` - flagship research report
 - `reports/bank_risk/bank_risk_monitor.html` - bounded bank monitor
 - `reports/fundamentals/company_kpi_dashboard.html` - duration-aware KPI dashboard
-- `reports/cv_metrics.md` - machine-generated scale metrics
 - `reports/final_audit.md` - limitations and trust decision
-- `reports/interview_notes.md` - research-defense notes
 
 See `reports/repository_audit.md` for source inventory and provenance details.
