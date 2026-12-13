@@ -1,6 +1,6 @@
 # Point-in-Time Volatility Forecasting
 
-Reproduction scope: **raw_source_lake**. The input provenance is recorded in results/run_manifest.json. Saved-input replay does not reconstruct provider revision histories.
+Reproduction scope: **raw_source_lake**. Source-file hashes are recorded in results/raw_run_manifest.json, and the earlier retained-input replay in results/run_manifest.json. Neither run reconstructs provider revision histories.
 
 ## Research question
 
@@ -126,16 +126,17 @@ Source vintage flags and declared availability dates are enforced as input polic
 - Models are fitted to log variance and exponentiated for level metrics without a separate smearing correction.
 - Nominal DM p-values are not adjusted for multiple comparisons.
 - The analysis evaluates forecast loss, not positions, turnover, transaction costs, or trading profitability.
-- A raw-source reconstruction requires the unavailable source lake. The included retained snapshots support a complete model replay. The demo checks mechanics on a separate illustrative fixture.
+- A numerical reconstruction requires the private source lake, which is not distributed. The public demo checks mechanics on a separate 1,400-row fixture.
 
 ## Reproduction
 
 ```text
-Rscript --vanilla scripts/setup_snapshot.R
-Rscript --vanilla scripts/complete_release.R
+Sys.setenv(FINANCIAL_RESEARCH_UPSTREAM_ROOT = "path/to/source-lake")
+targets::tar_make()
+source("scripts/verify_raw_release.R")
 ```
 
-The commands above replay retained inputs. The separate legacy `_targets.R` source-lake workflow requires the original source lake and its own dependency environment. For the quick fixture demo, run:
+The full run needs the private source lake. The scripts for the earlier retained-input replay (`scripts/setup_snapshot.R`, `scripts/complete_release.R`) also need private inputs. For the public fixture demo, run:
 
 ```text
 Rscript --vanilla scripts/run_demo.R
