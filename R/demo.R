@@ -51,7 +51,7 @@ write_demo_report <- function(macro, config) {
     "A deterministic, offline check of the public research contract:",
     "targets are admitted only after their forecast horizon has elapsed,",
     "the split is chronological, and HAR is compared with HAR plus VIX.",
-    "The fixture is illustrative and does not reproduce the full 127,218 saved forecasts."
+    "The fixture is simulated (scripts/make_demo_fixture.R) and does not reproduce the full 127,218 saved forecasts."
   )
   write_html_report(
     "Point-in-Time Volatility Research - Five-Minute Demo",

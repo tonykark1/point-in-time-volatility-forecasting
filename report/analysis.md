@@ -126,7 +126,7 @@ Source vintage flags and declared availability dates are enforced as input polic
 - Models are fitted to log variance and exponentiated for level metrics without a separate smearing correction.
 - Nominal DM p-values are not adjusted for multiple comparisons.
 - The analysis evaluates forecast loss, not positions, turnover, transaction costs, or trading profitability.
-- A numerical reconstruction requires the private source lake, which is not distributed. The public demo checks mechanics on a separate 1,400-row fixture.
+- A numerical reconstruction requires the private source lake, which is not distributed. The public demo checks mechanics on a separate simulated fixture.
 
 ## Reproduction
 
