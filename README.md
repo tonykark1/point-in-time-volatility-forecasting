@@ -1,8 +1,18 @@
-# Point-in-Time Volatility Research
+# Equity volatility forecasts with release-dated data
 
-The research question is whether information genuinely available at forecast time improve equity-index volatility forecasts beyond a parsimonious HAR baseline.
+This R project compares S&P 500 variance forecasts over 1, 5, 10 and 22 trading days.
 
-The corrected experiment has a split result. Elastic Net had the lowest sample-average out-of-sample QLIKE at 1 and 5 days, while HAR plus VIX led at 10 and 22 days. Neither tested tree ensemble led at any horizon under the implemented tuning and retraining protocol. These are sample- and metric-specific rankings, not a general claim that nonlinear models cannot help.
+## Run the demo
+
+After installing the [demo dependencies](#deterministic-demo), run `Rscript scripts/run_demo.R` from the repository root. The demo checks the workflow. [Full reproduction](#full-reproduction) requires the historical input archive.
+
+For the sensitivity analysis, filter [Paired.csv](Paired.csv) to `model = Elastic_Net` and `horizon = 1`. The columns `t_adj`, `t22_adj` and `t66_adj` contain Holm-adjusted p-values for the original, 22-lag and 66-lag calculations. [Years.csv](Years.csv) reports annual losses and omission estimates. The saved source revision contains the original comparison.
+
+![Headline chart](Headline.png)
+
+[Vector chart](Headline.pdf) · [Original evidence](https://github.com/tonykark1/point-in-time-volatility-forecasting/blob/625253059ffb7c950baf925c5b0f3f52e996afe1/results/feature_ablation.csv) · [Method](https://github.com/tonykark1/point-in-time-volatility-forecasting/blob/625253059ffb7c950baf925c5b0f3f52e996afe1/scripts/run_ablation.R)
+
+Claude and Codex assisted throughout this study. Full author verification is pending.
 
 ![Forecast loss relative to HAR](figures/benchmark-relative-qlike.png)
 
@@ -15,7 +25,7 @@ The corrected experiment has a split result. Elastic Net had the lowest sample-a
 | 10 days | HAR + VIX | 4,543 | -5.916593 | 0.003007 |
 | 22 days | HAR + VIX | 4,531 | -4.946431 | 0.006556 |
 
-At 10 days, HAR plus VIX and Elastic Net are nearly tied on average QLIKE. No direct pairwise significance claim is made between them. In matched-feature ablations, adding the macro releases to Elastic Net helps significantly only at 1 day (Holm-adjusted p < 0.001 across eight tests, see [`results/feature_ablation.csv`](results/feature_ablation.csv)).
+At 10 days, HAR plus VIX and Elastic Net are nearly tied on average QLIKE. No direct pairwise significance claim is made between them. The [original feature comparison](results/feature_ablation.csv) uses the horizon-based lag rule.
 
 Against plain HAR, both HAR + VIX and Elastic Net have significantly lower QLIKE at 1, 5 and 10 days under HAC Diebold-Mariano tests, and these differences remain significant after Holm adjustment across all 24 model-horizon comparisons. At 22 days no model is significantly better than HAR after adjustment (see [`results/dm_tests.csv`](results/dm_tests.csv)).
 
