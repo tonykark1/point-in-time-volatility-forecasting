@@ -4,6 +4,19 @@
 
 This R project compares S&P 500 variance forecasts over 1, 5, 10 and 22 trading days.
 
+## Model card
+
+| | |
+|---|---|
+| Purpose | Compare seven S&P 500 variance forecasting models (HAR, HAR + VIX, HAR + rates, ridge, elastic net, random forest, XGBoost) at 1, 5, 10 and 22 trading days, using only data available at each forecast date. |
+| Intended use | Research evidence on whether release-dated macro data and machine learning beat HAR, and a template for leakage-safe forecast evaluation. |
+| Not for | Trading, VaR or margin models. No positions, costs or strategy returns are modelled. |
+| Data | S&P 500 daily closes, market VIX and release-dated US macro series; forecast dates 3 July 2008 to 7 August 2026. The source lake is private; result snapshots and a simulated demo fixture are committed. |
+| Key assumptions | Close-to-close squared returns proxy future variance; after-close convention for same-day VIX and HAR inputs; models fitted in log variance. |
+| Known weaknesses | No smearing correction; QLIKE sensitive to single under-forecasts; one index; the 22-day VIX gain does not survive Holm adjustment (findings F3, F4). |
+| Headline metrics | Elastic net has the lowest QLIKE at 1 and 5 days, HAR + VIX at 10 and 22 days. Both beat HAR at 1-10 days after Holm adjustment over 24 comparisons. See [Results](#results). |
+| Cross-check | The demo HAR and HAR + VIX losses match `statsmodels` to 1.8e-15. See [Independent cross-check](#independent-cross-check). |
+
 ## Run the demo
 
 After installing the [demo dependencies](#deterministic-demo), run `Rscript scripts/run_demo.R` from the repository root. The demo checks the workflow. [Full reproduction](#full-reproduction) requires the historical input archive.
@@ -79,6 +92,23 @@ Scope: a research comparison of variance forecasts for one index. It is not a pr
 | F4 | Inference | The 22-day HAR + VIX gain over HAR is significant only before multiple-testing adjustment (nominal p = 0.0497, Holm p = 0.31). | Medium | Open, accepted. No 22-day claim is made. | [`results/dm_tests.csv`](results/dm_tests.csv) |
 | F5 | Timing | The look-ahead controls cover splits, target gating, tuning purges and as-of joins. Market VIX is retrieval-time data with an after-close convention. | Low | Mitigated. Tested, and the convention is stated. | `tests/testthat/test-audit-regressions.R`, `tests/testthat/test-dates.R` |
 | F6 | Reproducibility | The snapshot replay scripts reference `renv.snapshot.lock`, which is not in the repository. | Low | Open, accepted. The documented route is the targets workflow. | [`scripts/setup_snapshot.R`](scripts/setup_snapshot.R) |
+| F7 | Implementation | The demo's HAR and HAR + VIX fits, split and target gate were reproduced independently with `statsmodels` OLS on the bundled fixture. | Info | Verified. QLIKE and RMSE agree to within 1.8e-15. | `results/crosscheck_statsmodels.csv` |
+
+## Independent cross-check
+
+The demo comparison was rebuilt in Python with `statsmodels`, from the same fixture, split rule and target-availability gate:
+
+```sh
+Rscript --vanilla scripts/crosscheck/export_demo.R
+python scripts/crosscheck/har_statsmodels.py      # needs pandas and statsmodels
+```
+
+| Model | QLIKE, R | QLIKE, `statsmodels` | Difference | RMSE difference |
+|---|---:|---:|---:|---:|
+| HAR | -7.126772922 | -7.126772922 | -1.8e-15 | 2.7e-17 |
+| HAR + VIX | -7.230790301 | -7.230790301 | 0 | 4.1e-17 |
+
+Both use 905 training and 490 test rows. The check covers the HAR estimation, the chronological split and the target gate on simulated data. The S&P 500 results need the private source lake and are not rerun here.
 
 ## Data and target
 

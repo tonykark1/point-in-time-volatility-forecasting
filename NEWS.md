@@ -9,3 +9,4 @@ First tagged release of the point-in-time variance forecasting study, covering S
 - Job-search notes were removed from `archive/`.
 - The report's reproduction section points to the targets workflow.
 - The README has a quick start on the simulated fixture and a validation findings table, and CI reports test coverage.
+- The README opens with a model card, and the demo HAR fits are cross-checked against `statsmodels` (`scripts/crosscheck/`).
