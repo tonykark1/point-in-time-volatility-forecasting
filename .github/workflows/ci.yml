@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: write
+
 jobs:
   test-and-demo:
     runs-on: ubuntu-latest
@@ -21,6 +24,25 @@ jobs:
         run: Rscript -e "targets::tar_manifest()"
       - name: Run timing, leakage, and result-contract tests
         run: Rscript -e "testthat::test_dir('tests/testthat', reporter='summary', stop_on_failure=TRUE)"
+      - name: Test coverage
+        run: |
+          Rscript -e 'install.packages("covr")'
+          Rscript scripts/coverage.R
+      - name: Publish coverage badge
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          pct=$(cat coverage-pct.txt)
+          color=red; [ "$pct" -ge 50 ] && color=yellow; [ "$pct" -ge 70 ] && color=yellowgreen; [ "$pct" -ge 85 ] && color=brightgreen
+          echo "Test coverage: ${pct}%" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/badges" && cd "$RUNNER_TEMP/badges"
+          git init -q -b badges
+          printf '{"schemaVersion":1,"label":"coverage","message":"%s%%","color":"%s"}\n' "$pct" "$color" > coverage.json
+          git add coverage.json
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Update coverage badge"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Run the offline five-minute demo
         run: Rscript scripts/run_demo.R
       - name: Upload the macro demo

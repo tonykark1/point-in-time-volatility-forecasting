@@ -35,3 +35,6 @@ archive/**/reports/**/*_files/
 
 # Private retained-input snapshot (derived from licensed market data)
 data/research_snapshot/
+
+# Coverage
+coverage-pct.txt

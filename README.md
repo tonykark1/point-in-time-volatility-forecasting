@@ -1,10 +1,36 @@
 # Equity volatility forecasts with release-dated data
 
+[![CI](https://github.com/tonykark1/point-in-time-volatility-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/tonykark1/point-in-time-volatility-forecasting/actions/workflows/ci.yml) [![coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tonykark1/point-in-time-volatility-forecasting/badges/coverage.json)](https://github.com/tonykark1/point-in-time-volatility-forecasting/actions/workflows/ci.yml)
+
 This R project compares S&P 500 variance forecasts over 1, 5, 10 and 22 trading days.
 
 ## Run the demo
 
 After installing the [demo dependencies](#deterministic-demo), run `Rscript scripts/run_demo.R` from the repository root. The demo checks the workflow. [Full reproduction](#full-reproduction) requires the historical input archive.
+
+The core comparison also runs in a few lines on the bundled simulated fixture. From the repository root, with the [demo dependencies](#deterministic-demo) installed:
+
+```r
+for (f in list.files("R", pattern = "[.]R$", full.names = TRUE)) source(f)
+
+config <- yaml::read_yaml("config_demo.yml")$demo
+fixture <- read_demo_input(config)   # 1,400 simulated rows, seeded
+result <- run_demo_macro(fixture, config)
+
+cat("Train rows:", result$train_rows, " test rows:", result$test_rows,
+    " test starts:", format(result$test_start), "\n")
+print(result$metrics, digits = 4)
+```
+
+```text
+Train rows: 905  test rows: 490  test starts: 2005-09-21
+     Model Forecasts  QLIKE      RMSE
+    <char>     <int>  <num>     <num>
+1:     HAR       490 -7.127 0.0003141
+2: HAR_VIX       490 -7.231 0.0002800
+```
+
+These are losses on simulated data. They check the split, the target-availability gate and the model code, and say nothing about the S&P 500 results.
 
 For the sensitivity analysis, filter [Paired.csv](Paired.csv) to `model = Elastic_Net` and `horizon = 1`. The columns `t_adj`, `t22_adj` and `t66_adj` contain Holm-adjusted p-values for the original, 22-lag and 66-lag calculations. [Years.csv](Years.csv) reports annual losses and omission estimates. The saved source revision contains the original comparison.
 
@@ -40,6 +66,19 @@ The experiment generated 127,218 model forecasts:
 This is not 127,218 independent market events: models share forecast origins, horizons reuse dates, and multi-day targets overlap. The largest panel contains 4,552 unique forecast dates.
 
 Read the [focused research report](report/analysis.md), inspect the [saved model metrics](results/model_metrics.csv), or browse the [ten diagnostic figures](figures/macro_gallery/).
+
+## Validation findings
+
+Scope: a research comparison of variance forecasts for one index. It is not a production forecasting model. See [Limitations](#limitations).
+
+| ID | Area | Finding | Severity | Status | Evidence |
+|---|---|---|---|---|---|
+| F1 | Data licensing | The demo fixture was described as synthetic but contained real S&P 500 and VIX data. | High | Fixed. Replaced by a seeded simulation. | [`scripts/make_demo_fixture.R`](scripts/make_demo_fixture.R) |
+| F2 | Reporting | Two README claims (a VIX-lag sensitivity and smearing-corrected losses) had no committed script or output. | Medium | Fixed. The claims were removed. | `NEWS.md` |
+| F3 | Model | Models are fitted in log variance with no smearing correction, and mean QLIKE is sensitive to single extreme under-forecasts. | Medium | Open, accepted. Only the leading model per horizon is treated as robust. | [Limitations](#limitations) |
+| F4 | Inference | The 22-day HAR + VIX gain over HAR is significant only before multiple-testing adjustment (nominal p = 0.0497, Holm p = 0.31). | Medium | Open, accepted. No 22-day claim is made. | [`results/dm_tests.csv`](results/dm_tests.csv) |
+| F5 | Timing | The look-ahead controls cover splits, target gating, tuning purges and as-of joins. Market VIX is retrieval-time data with an after-close convention. | Low | Mitigated. Tested, and the convention is stated. | `tests/testthat/test-audit-regressions.R`, `tests/testthat/test-dates.R` |
+| F6 | Reproducibility | The snapshot replay scripts reference `renv.snapshot.lock`, which is not in the repository. | Low | Open, accepted. The documented route is the targets workflow. | [`scripts/setup_snapshot.R`](scripts/setup_snapshot.R) |
 
 ## Data and target
 

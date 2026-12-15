@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Equity volatility forecasts with release-dated data"
+type: software
+authors:
+  - family-names: Karkantzelis
+    given-names: Antonios
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/tonykark1/point-in-time-volatility-forecasting"
+keywords: [volatility forecasting, HAR, VIX, point-in-time data, Diebold-Mariano]
