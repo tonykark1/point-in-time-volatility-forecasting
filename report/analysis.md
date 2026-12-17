@@ -6,7 +6,7 @@ Reproduction scope: **raw_source_lake**. Source-file hashes are recorded in resu
 
 **Does information genuinely available at forecast time improve equity-index volatility forecasts beyond a parsimonious HAR baseline?**
 
-Among the 7 primary specifications, lowest sample-average QLIKE by horizon: 1 days: Elastic_Net; 5 days: Elastic_Net; 10 days: HAR_VIX; 22 days: HAR_VIX. These are sample- and metric-specific rankings, not pairwise significance claims.
+Among the 7 primary specifications, lowest sample-average QLIKE by horizon: 1 days: Elastic_Net, 5 days: Elastic_Net, 10 days: HAR_VIX, 22 days: HAR_VIX. These are sample- and metric-specific rankings, not pairwise significance claims.
 
 ![Benchmark-relative forecast loss](../figures/benchmark-relative-qlike.png)
 
@@ -36,7 +36,7 @@ Hyperparameter selection purges training labels unavailable before the first val
 3. **HAR + rates:** HAR plus the policy rate, 10-year yield, and curve slope.
 4. **Ridge:** the full candidate set, fixed alpha 0, with 30 candidate penalties.
 5. **Elastic Net:** the full set, fixed alpha 0.5, with 30 candidate penalties.
-6. **Random Forest:** a small predefined search over `mtry`; 400 trees in the final fit.
+6. **Random Forest:** a small predefined search over `mtry`, with 400 trees in the final fit.
 7. **XGBoost:** four depth/learning-rate combinations with fixed sampling settings.
 
 Hyperparameters are selected on a chronological validation tail using log-variance mean squared error. QLIKE is the primary final ranking metric, so the tree-model result should be read as a comparison of the implemented protocols rather than an exhaustive optimisation of QLIKE.

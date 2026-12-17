@@ -18,7 +18,7 @@ This R project therefore treats the upstream lake as read-only and creates only 
 | `data/` | 546 | 7.360 GB | Primary immutable data layer |
 | `catalog/` | 19 | 0.467 GB | Existing inventories and entity/identifier tables |
 | `src/` | 65 | <1 MB | Python ingestion, normalization, marts, validation, reports |
-| `reports/` | 6 | <1 MB | Coverage and limitations only; not the three research reports |
+| `reports/` | 6 | <1 MB | Coverage and limitations only, not the three research reports |
 | `tests/` | 6 | <1 MB | Small Python smoke-test suite |
 | `database/` | 1 | 0.0003 GB | DuckDB views over Parquet |
 | `.vendor/` | packaged Python dependencies | 0.035 GB | Not reused by the R workflow |
@@ -31,12 +31,12 @@ The upstream catalogue reports the following material gold datasets.
 
 | Dataset | Reported rows | PIT/vintage support | Notes |
 |---|---:|---|---|
-| Bank quarterly panel | 4,838,767 | partial | Too many rows for one bank-quarter; requires aggregation and schema validation |
+| Bank quarterly panel | 4,838,767 | partial | Too many rows for one bank-quarter, requires aggregation and schema validation |
 | Bank credit exposures | 5,087,759 | source-file vintage | Granular EBA exposure records |
 | Bank sovereign exposures | 1,648,127 | source-file vintage | Granular EBA sovereign records |
 | Bank stress tests | 2,516,636 | exercise vintage | 2023 and 2025 exercises in current lake |
-| Macro vintages | 97,506 | mixed | True ALFRED vintages for selected high-volume FRED series; current-revised sources flagged |
-| Market daily | 263,216 | retrieval-time only | 38 instruments, 1970-2026; Yahoo fallback limitations documented |
+| Macro vintages | 97,506 | mixed | True ALFRED vintages for selected high-volume FRED series, current-revised sources flagged |
+| Market daily | 263,216 | retrieval-time only | 38 instruments, 1970-2026, Yahoo fallback limitations documented |
 | Realized volatility | 32,261 | derived | Existing daily/forward volatility fields require leakage audit |
 | SEC selected fundamentals | 12,179,501 | filing vintage | Provenance-preserving selected facts |
 | SEC wide fundamentals | 2,016,620 | filing vintage | Wide normalized observations |
@@ -58,7 +58,7 @@ Empty or effectively empty outputs were found for `bank_macro_panel`, `bank_mark
 
 ## Data quality evidence and risks
 
-- The upstream quality report flags 4,188,677 duplicate keys in `eba_bank_observations`; these may be legitimate native dimensions but prove the data are not yet a bank-quarter panel.
+- The upstream quality report flags 4,188,677 duplicate keys in `eba_bank_observations`. These may be legitimate native dimensions but prove the data are not yet a bank-quarter panel.
 - Macro observations contain 2,261 missing values.
 - One duplicate fund-holding key is flagged.
 - EBA schemas and participating-bank populations change across exercises.

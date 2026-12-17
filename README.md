@@ -11,9 +11,9 @@ This R project compares S&P 500 variance forecasts over 1, 5, 10 and 22 trading 
 | Purpose | Compare seven S&P 500 variance forecasting models (HAR, HAR + VIX, HAR + rates, ridge, elastic net, random forest, XGBoost) at 1, 5, 10 and 22 trading days, using only data available at each forecast date. |
 | Intended use | Research evidence on whether release-dated macro data and machine learning beat HAR, and a template for leakage-safe forecast evaluation. |
 | Not for | Trading, VaR or margin models. No positions, costs or strategy returns are modelled. |
-| Data | S&P 500 daily closes, market VIX and release-dated US macro series; forecast dates 3 July 2008 to 7 August 2026. The source lake is private; result snapshots and a simulated demo fixture are committed. |
-| Key assumptions | Close-to-close squared returns proxy future variance; after-close convention for same-day VIX and HAR inputs; models fitted in log variance. |
-| Known weaknesses | No smearing correction; QLIKE sensitive to single under-forecasts; one index; the 22-day VIX gain does not survive Holm adjustment (findings F3, F4). |
+| Data | S&P 500 daily closes, market VIX and release-dated US macro series, with forecast dates 3 July 2008 to 7 August 2026. The source lake is private. Result snapshots and a simulated demo fixture are committed. |
+| Key assumptions | Close-to-close squared returns proxy future variance, an after-close convention applies to same-day VIX and HAR inputs, and models are fitted in log variance. |
+| Known weaknesses | No smearing correction. QLIKE is sensitive to single under-forecasts. One index only. The 22-day VIX gain does not survive Holm adjustment (findings F3, F4). |
 | Headline metrics | Elastic net has the lowest QLIKE at 1 and 5 days, HAR + VIX at 10 and 22 days. Both beat HAR at 1-10 days after Holm adjustment over 24 comparisons. See [Results](#results). |
 | Cross-check | The demo HAR and HAR + VIX losses match `statsmodels` to 1.8e-15. See [Independent cross-check](#independent-cross-check). |
 

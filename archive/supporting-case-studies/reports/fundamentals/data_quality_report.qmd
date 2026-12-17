@@ -46,11 +46,11 @@ SEC filing vintages are retained by CIK, accession, period end, and availability
 |operating_cash_flow |upstream SEC concept-priority map            |TRUE      |Raw taxonomy, concept, unit, accession, and filing provenance remain in the upstream selected-facts mart. |
 |capex               |upstream SEC concept-priority map            |TRUE      |Raw taxonomy, concept, unit, accession, and filing provenance remain in the upstream selected-facts mart. |
 |interest_expense    |upstream SEC concept-priority map            |TRUE      |Raw taxonomy, concept, unit, accession, and filing provenance remain in the upstream selected-facts mart. |
-|receivables         |not present in supplied normalized wide mart |FALSE     |Retained as an explicit coverage gap; not synthesized.                                                    |
-|inventory           |not present in supplied normalized wide mart |FALSE     |Retained as an explicit coverage gap; not synthesized.                                                    |
-|accounts_payable    |not present in supplied normalized wide mart |FALSE     |Retained as an explicit coverage gap; not synthesized.                                                    |
-|shares              |not present in supplied normalized wide mart |FALSE     |Retained as an explicit coverage gap; not synthesized.                                                    |
-|EPS                 |not present in supplied normalized wide mart |FALSE     |Retained as an explicit coverage gap; not synthesized.                                                    |
+|receivables         |not present in supplied normalized wide mart |FALSE     |Retained as an explicit coverage gap, not synthesized.                                                    |
+|inventory           |not present in supplied normalized wide mart |FALSE     |Retained as an explicit coverage gap, not synthesized.                                                    |
+|accounts_payable    |not present in supplied normalized wide mart |FALSE     |Retained as an explicit coverage gap, not synthesized.                                                    |
+|shares              |not present in supplied normalized wide mart |FALSE     |Retained as an explicit coverage gap, not synthesized.                                                    |
+|EPS                 |not present in supplied normalized wide mart |FALSE     |Retained as an explicit coverage gap, not synthesized.                                                    |
 
 ## Duration-normalization rules
 

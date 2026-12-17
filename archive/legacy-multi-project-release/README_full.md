@@ -70,7 +70,7 @@ The supplied lake exposes **124,727,683 upstream XBRL facts** and 3,212,976 fili
 | Component | Defensible claim | Explicit boundary |
 |:---|:---|:---|
 | Macro | True-vintage, chronological model comparison | Daily close-to-close variance proxy, not intraday realized variance |
-| Bank | Capital/profitability monitoring and descriptive sensitivities | Conservative pseudo-PIT; exact EBA publication timestamps are unavailable |
+| Bank | Capital/profitability monitoring and descriptive sensitivities | Conservative pseudo-PIT, exact EBA publication timestamps are unavailable |
 | SEC | Duration-separated, first-vintage comparable KPI history | Normalized selected concepts, not all 124.7M facts transformed into KPIs |
 | Cohorts | Period-specific asset-size comparisons | Not sector, industry or country peer groups |
 
