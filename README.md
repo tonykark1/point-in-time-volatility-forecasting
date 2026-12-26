@@ -45,8 +45,6 @@ Train rows: 905  test rows: 490  test starts: 2005-09-21
 
 These are losses on simulated data. They check the split, the target-availability gate and the model code, and say nothing about the S&P 500 results.
 
-For the sensitivity analysis, filter [Paired.csv](Paired.csv) to `model = Elastic_Net` and `horizon = 1`. The columns `t_adj`, `t22_adj` and `t66_adj` contain Holm-adjusted p-values for the original, 22-lag and 66-lag calculations. [Years.csv](Years.csv) reports annual losses and omission estimates. The saved source revision contains the original comparison.
-
 ![Headline chart](Headline.png)
 
 [Vector chart](Headline.pdf) · [Original evidence](https://github.com/tonykark1/point-in-time-volatility-forecasting/blob/625253059ffb7c950baf925c5b0f3f52e996afe1/results/feature_ablation.csv) · [Method](https://github.com/tonykark1/point-in-time-volatility-forecasting/blob/625253059ffb7c950baf925c5b0f3f52e996afe1/scripts/run_ablation.R)
@@ -66,7 +64,11 @@ Claude and Codex assisted throughout this study. Full author verification is pen
 
 At 10 days, HAR plus VIX and Elastic Net are nearly tied on average QLIKE. No direct pairwise significance claim is made between them. The [original feature comparison](results/feature_ablation.csv) uses the horizon-based lag rule.
 
-Against plain HAR, both HAR + VIX and Elastic Net have significantly lower QLIKE at 1, 5 and 10 days under HAC Diebold-Mariano tests, and these differences remain significant after Holm adjustment across all 24 model-horizon comparisons. At 22 days no model is significantly better than HAR after adjustment (see [`results/dm_tests.csv`](results/dm_tests.csv)).
+Against plain HAR, both HAR + VIX and Elastic Net have lower QLIKE at 1, 5 and 10 days under the original horizon-based HAC Diebold–Mariano tests, after Holm adjustment across 24 model-horizon comparisons. At 22 days the adjusted tests find no improvement over HAR. See [the plain-HAR comparisons](results/dm_tests.csv).
+
+A separate [feature comparison](Paired.csv) holds the estimator fixed and varies the predictors. At one day, the full Elastic Net improves on Elastic Net restricted to HAR and VIX inputs. Its Holm-adjusted p-value across eight comparisons rises from 0.00014 under the original lag rule to 0.181 with 22 lags and 0.702 with 66 lags. This result is sensitive to bandwidth. [Year-by-year losses](Years.csv) show how the comparison varies over time.
+
+Run `Rscript -e "testthat::test_file('tests/testthat/test-saved-results.R', stop_on_failure=TRUE)"` to check the published tables, including the Holm corrections from the stored test statistics. Re-estimating the historical forecasts requires the private input archive.
 
 The experiment generated 127,218 model forecasts:
 
@@ -162,6 +164,10 @@ Output: `demo/output/macro_demo.html` and `demo/output/runtime.json`.
 The demo verifies workflow mechanics on simulated data. It does not reproduce the full 127,218-forecast experiment, and its losses say nothing about the S&P 500 results.
 
 ## Full reproduction
+
+The current workflow uses the raw source lake. The [older snapshot manifest](results/run_manifest.json) records a different source tree, including a snapshot lockfile absent from this checkout. Its hashes remain unchanged as historical evidence. Use the raw-source verifier below for a fresh run.
+
+The [pre-refactor revision](https://github.com/tonykark1/point-in-time-volatility-forecasting/tree/3cb0df042c8b2baf925d92e2e115862818d7ee95) is available for comparison. The shared training rule excludes dates and target releases on or after the origin in both model fitting and tuning. Synthetic comparisons covered 480 forecast rows. Historical forecasts were not regenerated for this refactor.
 
 ```r
 renv::restore()

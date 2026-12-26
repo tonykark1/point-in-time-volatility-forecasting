@@ -7,6 +7,11 @@ fit_xgboost_matrix <- function(x, y, rounds, depth, eta, seed) {
     data = xgboost::xgb.DMatrix(x, label = y), nrounds = rounds, verbose = 0)
 }
 
+# Both the outer forecast and inner tuning split exclude same-day releases.
+training_rows_before <- function(dates, available, origin) {
+  which(dates < origin & available < origin)
+}
+
 walk_forward_splits <- function(dates, target_available_dates = dates,
                                 initial_window, retrain_frequency = 1L) {
   dates <- as_date_utc(dates)
@@ -19,7 +24,7 @@ walk_forward_splits <- function(dates, target_available_dates = dates,
   lapply(seq_along(test_indices), function(j) {
     test_index <- test_indices[[j]]
     forecast_date <- dates[[test_index]]
-    train_index <- which(dates < forecast_date & available < forecast_date)
+    train_index <- training_rows_before(dates, available, forecast_date)
     list(
       train = order_index[train_index],
       test = order_index[test_index],
@@ -64,9 +69,8 @@ chronological_validation_indices <- function(dates, target_available_dates,
     stop("Insufficient observations or invalid validation fraction")
   validation_n <- min(max(minimum, floor(n * fraction)), n - minimum)
   validation <- seq.int(n - validation_n + 1L, n)
-  # Use the same strict availability convention as the outer split.
   origin <- dates[[validation[[1L]]]]
-  train <- which(dates < origin & available < origin)
+  train <- training_rows_before(dates, available, origin)
   if (length(train) < minimum) stop("Insufficient training observations after validation purge")
   list(train = train, validation = validation, forecast_date = origin)
 }
@@ -80,6 +84,8 @@ prepare_validation_data <- function(train, target, predictors, date_col,
   list(split = split, prep = prep, x = apply_preprocessor(train, predictors, prep))
 }
 
+uses_ols <- function(model) model %in% c("HAR", "HAR_VIX", "HAR_Rates", "OLS")
+
 fit_forecast_model <- function(train, target, predictors, model, tuning = TRUE, seed = 1L,
                                date_col = "date", target_available_col = "target_available_date") {
   train <- data.table::as.data.table(data.table::copy(train))
@@ -90,7 +96,7 @@ fit_forecast_model <- function(train, target, predictors, model, tuning = TRUE, 
   x <- apply_preprocessor(train, predictors, prep)
   y <- train[[target]]
   set.seed(seed)
-  if (model %in% c("HAR", "HAR_VIX", "HAR_Rates", "OLS")) {
+  if (uses_ols(model)) {
     fit <- stats::lm.fit(cbind(`(Intercept)` = 1, x), y)
     return(list(model = model, fit = fit, prep = prep, predictors = predictors,
       hyperparameters = list(), scale = TRUE
@@ -98,15 +104,18 @@ fit_forecast_model <- function(train, target, predictors, model, tuning = TRUE, 
   }
   validation <- prepare_validation_data(train, target, predictors, date_col, target_available_col)
   split <- validation$split
-  tuning_x <- validation$x
+  train_x <- validation$x[split$train, , drop = FALSE]
+  train_y <- y[split$train]
+  validation_x <- validation$x[split$validation, , drop = FALSE]
+  validation_y <- y[split$validation]
   if (model %in% c("Ridge", "Elastic_Net")) {
     alpha <- if (model == "Ridge") 0 else 0.5
     lambda_grid <- exp(seq(log(1e-5), log(1), length.out = 30L))
-    base_fit <- glmnet::glmnet(tuning_x[split$train, , drop = FALSE], y[split$train],
+    base_fit <- glmnet::glmnet(train_x, train_y,
       alpha = alpha, lambda = lambda_grid, standardize = FALSE
     )
-    validation_predictions <- predict(base_fit, tuning_x[split$validation, , drop = FALSE])
-    losses <- colMeans((validation_predictions - y[split$validation])^2, na.rm = TRUE)
+    validation_predictions <- predict(base_fit, validation_x)
+    losses <- colMeans((validation_predictions - validation_y)^2, na.rm = TRUE)
     lambda <- base_fit$lambda[[which.min(losses)]]
     fit <- glmnet::glmnet(x, y, alpha = alpha, lambda = lambda, standardize = FALSE)
     return(list(model = model, fit = fit, prep = prep, predictors = predictors,
@@ -116,12 +125,12 @@ fit_forecast_model <- function(train, target, predictors, model, tuning = TRUE, 
   if (model == "Random_Forest") {
     candidates <- unique(pmax(1L, pmin(ncol(x), c(2L, floor(sqrt(ncol(x))), floor(ncol(x) / 2L)))))
     scores <- vapply(candidates, function(mtry) {
-      fit <- ranger::ranger(x = tuning_x[split$train, , drop = FALSE], y = y[split$train],
+      fit <- ranger::ranger(x = train_x, y = train_y,
         num.trees = 200L, mtry = mtry, min.node.size = 10L, seed = seed,
         num.threads = 1L
       )
-      pred <- predict(fit, tuning_x[split$validation, , drop = FALSE])$predictions
-      mean((pred - y[split$validation])^2)
+      pred <- predict(fit, validation_x)$predictions
+      mean((pred - validation_y)^2)
     }, numeric(1))
     mtry <- candidates[[which.min(scores)]]
     fit <- ranger::ranger(x = x, y = y, num.trees = 400L, mtry = mtry,
@@ -134,10 +143,10 @@ fit_forecast_model <- function(train, target, predictors, model, tuning = TRUE, 
   if (model == "XGBoost") {
     grid <- data.table::CJ(max_depth = c(2L, 3L), eta = c(0.03, 0.08))
     scores <- vapply(seq_len(nrow(grid)), function(i) {
-      fit <- fit_xgboost_matrix(tuning_x[split$train, , drop = FALSE], y[split$train],
+      fit <- fit_xgboost_matrix(train_x, train_y,
         rounds = 120L, depth = grid$max_depth[[i]], eta = grid$eta[[i]], seed = seed)
-      pred <- predict(fit, tuning_x[split$validation, , drop = FALSE])
-      mean((pred - y[split$validation])^2)
+      pred <- predict(fit, validation_x)
+      mean((pred - validation_y)^2)
     }, numeric(1))
     best <- grid[which.min(scores)]
     fit <- fit_xgboost_matrix(x, y, rounds = 160L,
@@ -152,7 +161,7 @@ fit_forecast_model <- function(train, target, predictors, model, tuning = TRUE, 
 predict_forecast_model <- function(object, new_data) {
   dt <- data.table::as.data.table(new_data)
   x <- apply_preprocessor(dt, object$predictors, object$prep, scale = object$scale)
-  if (object$model %in% c("HAR", "HAR_VIX", "HAR_Rates", "OLS")) {
+  if (uses_ols(object$model)) {
     coefficients <- object$fit$coefficients
     coefficients[!is.finite(coefficients)] <- 0
     return(as.numeric(cbind(1, x) %*% coefficients))
